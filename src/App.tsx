@@ -34,6 +34,7 @@ export default function App() {
   const [dirty, setDirty] = useState(false);
   const [status, setStatus] = useState('');
   const [view, setView] = useState<View>('edit');
+  const [pdfBusy, setPdfBusy] = useState(false);
   const importRef = useRef<HTMLInputElement>(null);
 
   const persist = useCallback((next: AppData, message: string) => {
@@ -106,6 +107,20 @@ export default function App() {
     }
   };
 
+  const onDownloadPdf = async () => {
+    setPdfBusy(true);
+    try {
+      // Loaded on demand so the PDF library doesn't slow down the first paint.
+      const { downloadInvoicePdf } = await import('./lib/pdf');
+      downloadInvoicePdf(draft);
+      setStatus(`Downloaded ${draft.number} as PDF.`);
+    } catch {
+      setStatus('Sorry, the PDF could not be generated.');
+    } finally {
+      setPdfBusy(false);
+    }
+  };
+
   const onExport = () => {
     const blob = new Blob([serializeExport(data)], { type: 'application/json' });
     downloadBlob(blob, `invoice-generator-backup-${todayISO()}.json`);
@@ -147,8 +162,11 @@ export default function App() {
           <button type="button" className="btn" onClick={() => onDuplicate(draft)}>
             Duplicate
           </button>
-          <button type="button" className="btn btn-primary" onClick={onSave}>
+          <button type="button" className="btn" onClick={onSave}>
             {dirty || !isSaved ? 'Save' : 'Saved ✓'}
+          </button>
+          <button type="button" className="btn btn-primary" onClick={onDownloadPdf} disabled={pdfBusy}>
+            {pdfBusy ? 'Preparing…' : 'Download PDF'}
           </button>
           <details className="menu">
             <summary className="btn">Data</summary>

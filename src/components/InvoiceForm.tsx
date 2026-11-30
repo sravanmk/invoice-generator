@@ -210,6 +210,7 @@ export function InvoiceForm({ invoice, clients, onChange, onStatus }: Props) {
                   <label htmlFor={`${id}-d-${item.id}`}>Description</label>
                   <input
                     id={`${id}-d-${item.id}`}
+                    aria-label={`Item ${n} description`}
                     value={item.description}
                     placeholder="What did you provide?"
                     onChange={(e) => updateItem(item.id, { description: e.target.value })}
@@ -219,6 +220,7 @@ export function InvoiceForm({ invoice, clients, onChange, onStatus }: Props) {
                   <label htmlFor={`${id}-q-${item.id}`}>Qty</label>
                   <NumberInput
                     id={`${id}-q-${item.id}`}
+                    aria-label={`Item ${n} quantity`}
                     min={0}
                     step="any"
                     value={item.quantity}
@@ -229,6 +231,7 @@ export function InvoiceForm({ invoice, clients, onChange, onStatus }: Props) {
                   <label htmlFor={`${id}-p-${item.id}`}>Unit price</label>
                   <NumberInput
                     id={`${id}-p-${item.id}`}
+                    aria-label={`Item ${n} unit price`}
                     step="0.01"
                     value={item.unitPrice}
                     onChange={(v) => updateItem(item.id, { unitPrice: v })}
@@ -238,6 +241,7 @@ export function InvoiceForm({ invoice, clients, onChange, onStatus }: Props) {
                   <label htmlFor={`${id}-t-${item.id}`}>Tax %</label>
                   <NumberInput
                     id={`${id}-t-${item.id}`}
+                    aria-label={`Item ${n} tax rate (%)`}
                     min={0}
                     max={100}
                     step="any"

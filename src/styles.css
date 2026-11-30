@@ -680,7 +680,7 @@ textarea:focus {
   overflow-wrap: anywhere;
 }
 
-.pv-table tbody tr:nth-child(even) td {
+.pv-table tbody tr:nth-child(odd) td {
   background: #f7f8fb;
 }
 
